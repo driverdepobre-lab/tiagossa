@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="description" content="iptv10reais: player leve e gratuito para assistir TV ao vivo, filmes, séries, animes, doramas e rádios com as suas listas M3U e addons — direto no navegador, Android TV, TV Box, Celular, Windows, Mac, Linux e Roku." />
+    <meta name="keywords" content="iptv10reais, player M3U, player IPTV, TV ao vivo no navegador, aplicativo iptv10reais, Android TV, TV Box, Roku, Smart TV Samsung LG, player de listas" />
+    <meta name="author" content="iptv10reais" />
+    <meta name="application-name" content="iptv10reais" />
+    <meta name="apple-mobile-web-app-title" content="iptv10reais" />
+    <!-- Prévia do link no WhatsApp e redes sociais. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="iptv10reais" />
+    <meta property="og:title" content="iptv10reais — Player para Navegador, TV Box, Celular, PC e Roku" />
+    <meta property="og:description" content="Um player rápido e gratuito para as listas e os links que você mesmo adiciona — no navegador, na TV, no celular e no computador." />
+    <meta property="og:url" content="https://iptv10reais.pages.dev/" />
+    <!-- Absoluto: WhatsApp e redes sociais não resolvem caminho relativo. -->
+    <meta property="og:image" content="https://iptv10reais.pages.dev/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="iptv10reais — Player para Navegador, TV Box, Celular, PC e Roku" />
+    <meta name="twitter:description" content="Um player rápido e gratuito para as listas e os links que você mesmo adiciona — no navegador, na TV, no celular e no computador." />
+    <meta name="twitter:image" content="https://iptv10reais.pages.dev/icons/icon-512.png" />
+    <link rel="canonical" href="https://iptv10reais.pages.dev/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://iptv10reais.pages.dev/#website",
+            "url": "https://iptv10reais.pages.dev/",
+            "name": "iptv10reais",
+            "alternateName": ["iptv10reais"],
+            "description": "Player multiplataforma para listas M3U, canais ao vivo, filmes, séries e rádios no navegador, Android TV, TV Box, celular, Windows, macOS, Linux e Roku.",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://iptv10reais.pages.dev/#app",
+            "name": "iptv10reais",
+            "url": "https://iptv10reais.pages.dev/app",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web, Android TV, Android, Windows, macOS, Linux, Roku, Tizen, webOS",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonte sem travar a primeira pintura: carrega por trás e troca quando chega. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- O SDK do Chromecast só é baixado quando alguém usa o player (castService). -->
+    <title>iptv10reais — Player para Navegador, TV Box, Celular, PC e Roku</title>
+    <!-- Rede de segurança: se o app quebrar antes de desenhar (dado velho no
+         navegador, módulo que não carregou), mostra o erro e como limpar, em vez
+         de tela preta. -->
+    <script>
+      (function () {
+        var erros = [];
+        window.addEventListener('error', function (e) { erros.push((e.message || 'erro') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); }, true);
+        window.addEventListener('unhandledrejection', function (e) { var r = e.reason; erros.push(String(r && (r.message || r) || 'promessa rejeitada')); });
+        setTimeout(function () {
+          var raiz = document.getElementById('root');
+          if (!raiz || raiz.childElementCount > 0) return;
+          raiz.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;text-align:center">' +
+            '<h1 style="font-size:24px;margin:0">O iptv10reais não conseguiu abrir</h1>' +
+            '<p style="max-width:560px;opacity:.8;margin:0;line-height:1.5">Algum dado guardado por uma versão anterior pode estar atrapalhando. Limpar os dados deste site resolve.</p>' +
+            '<pre id="saimo-erro" style="max-width:90vw;white-space:pre-wrap;font-size:12px;opacity:.6;background:#16161c;padding:12px;border-radius:8px;text-align:left"></pre>' +
+            '<div><button id="saimo-limpar" style="padding:12px 18px;border-radius:10px;border:0;background:#4fe3d0;color:#071311;font-weight:700;cursor:pointer">Limpar os dados do site e recarregar</button> ' +
+            '<button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:1px solid #444;background:transparent;color:#fff;cursor:pointer">Tentar de novo</button></div></div>';
+          document.getElementById('saimo-erro').textContent = erros.join('\n') || 'Nenhum erro registrado (o código do site não carregou).';
+          document.getElementById('saimo-limpar').onclick = function () {
+            try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+            var fim = function () { location.reload(); };
+            try {
+              var p1 = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : Promise.resolve();
+              var p2 = window.caches ? caches.keys().then(function (ns) { return Promise.all(ns.map(function (n) { return caches.delete(n); })); }) : Promise.resolve();
+              Promise.all([p1, p2]).then(fim, fim);
+            } catch (e) { fim(); }
+          };
+        }, 10000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="padding:32px;max-width:720px;margin:0 auto;font-family:system-ui,sans-serif;color:#fff;background:#0a0a0a">
+        <h1>iptv10reais — Player para Navegador, TV Box, Celular, PC e Roku</h1>
+        <p>O iptv10reais é um reprodutor multiplataforma para listas M3U, canais ao vivo, filmes, séries e rádios que você mesmo adiciona.</p>
+        <nav>
+          <ul>
+            <li><a href="https://iptv10reais.pages.dev/home">Abrir iptv10reais no Navegador</a></li>
+            <li><a href="https://iptv10reais.pages.dev/tv">Canais de TV ao Vivo</a></li>
+            <li><a href="https://iptv10reais.pages.dev/movies">Catálogo de Filmes e Séries</a></li>
+            <li><a href="https://iptv10reais.pages.dev/app">Baixar Aplicativo iptv10reais (Android TV, TV Box, Celular, Windows, Mac, Linux e Roku)</a></li>
+            <li><a href="https://iptv10reais.pages.dev/radios">Rádios ao Vivo</a></li>
+            <li><a href="https://iptv10reais.pages.dev/suporte">Suporte e Ajuda</a></li>
+          </ul>
+        </nav>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
