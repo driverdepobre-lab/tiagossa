@@ -12,4 +12,4 @@ npm run dev
 ```
 
 ## Publicar 
-Veja `LEIAME-DEPLOY.md`.
+Veja `LEIAME-DEPLOY.md`. 
