@@ -10,6 +10,9 @@ async function preparar(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS sessoes (token TEXT PRIMARY KEY, usuario_id INTEGER, expira INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS tentativas (ip TEXT NOT NULL, quando INTEGER NOT NULL)'),
   ]);
+  for (const alteracao of ['ALTER TABLE usuarios ADD COLUMN lista TEXT', 'ALTER TABLE usuarios ADD COLUMN lista_v INTEGER NOT NULL DEFAULT 0']) {
+    try { await db.prepare(alteracao).run(); } catch { /* a coluna já existe */ }
+  }
   tabelasProntas = true;
 }
 
@@ -52,6 +55,13 @@ async function ehCliente(req, db) {
     .bind(await sha(t), Date.now(), hoje()).first());
 }
 
+async function usuarioDaSessao(req, db) {
+  const t = lerCookie(req, 'sessao');
+  if (!t) return null;
+  return db.prepare('SELECT u.id, u.lista, u.lista_v FROM sessoes s JOIN usuarios u ON u.id=s.usuario_id WHERE s.token=? AND s.expira>? AND u.ativo=1 AND (u.validade IS NULL OR u.validade>=?)')
+    .bind(await sha(t), Date.now(), hoje()).first();
+}
+
 async function bloqueadoPorTentativas(db, ip) {
   await db.prepare('DELETE FROM tentativas WHERE quando < ?').bind(Date.now() - 15 * 60e3).run();
   const r = await db.prepare('SELECT COUNT(*) AS n FROM tentativas WHERE ip=?').bind(ip).first();
@@ -60,12 +70,15 @@ async function bloqueadoPorTentativas(db, ip) {
 const errou = (db, ip) => db.prepare('INSERT INTO tentativas VALUES (?,?)').bind(ip, Date.now()).run();
 
 async function painel(db, aviso = '') {
-  const { results } = await db.prepare('SELECT id,login,validade,ativo FROM usuarios ORDER BY login').all();
+  const { results } = await db.prepare('SELECT id,login,validade,ativo,lista FROM usuarios ORDER BY login').all();
   const linhas = results.map((u) => {
     const estado = !u.ativo ? 'bloqueado' : u.validade && u.validade < hoje() ? 'vencido' : 'ativo';
     const id = `<input type="hidden" name="id" value="${u.id}">`;
+    let l = {};
+    try { l = JSON.parse(u.lista || '{}'); } catch { /* sem lista */ }
     return `<div class="u"><b>${esc(u.login)}</b> — ${estado}<br>
 <form method="post" action="/admin/editar">${id}<input type="date" name="validade" value="${esc(u.validade)}"><input type="password" name="senha" placeholder="Nova senha (opcional)" minlength="6" autocomplete="new-password"><button>Salvar</button></form>
+<form method="post" action="/admin/lista">${id}<input name="ld" placeholder="Link da lista ou servidor" value="${esc(l.d)}"><input name="lu" placeholder="Usuário da lista" value="${esc(l.u)}"><input name="ls" placeholder="Senha da lista" value="${esc(l.s)}"><button>Salvar lista do cliente</button></form>
 <form method="post" action="/admin/bloquear">${id}<button>${u.ativo ? 'Bloquear' : 'Liberar'}</button></form>
 <form method="post" action="/admin/excluir">${id}<label><input type="checkbox" required> confirmar</label> <button>Excluir</button></form></div>`;
   }).join('');
@@ -136,6 +149,11 @@ export default {
           await db.prepare('UPDATE usuarios SET hash=?, sal=? WHERE id=?').bind(await derivar(senha, sal), sal, id).run();
           await derrubar();
         }
+      } else if (rota === '/admin/lista') {
+        const d = campo('ld'), u = campo('lu'), sn = campo('ls');
+        const nova = d ? JSON.stringify({ d, u, s: sn }) : null;
+        const atual = await db.prepare('SELECT lista FROM usuarios WHERE id=?').bind(id).first();
+        if ((atual?.lista ?? null) !== nova) await db.prepare('UPDATE usuarios SET lista=?, lista_v=? WHERE id=?').bind(nova, Date.now(), id).run();
       } else if (rota === '/admin/bloquear') {
         await db.prepare('UPDATE usuarios SET ativo=1-ativo WHERE id=?').bind(id).run();
         await derrubar();
@@ -144,6 +162,14 @@ export default {
         await db.prepare('DELETE FROM usuarios WHERE id=?').bind(id).run();
       }
       return ir('/admin');
+    }
+
+    if (rota === '/api/minha-lista') {
+      const u = await usuarioDaSessao(req, db);
+      if (!u) return new Response('{}', { status: 401, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+      let l = {};
+      try { l = JSON.parse(u.lista || '{}'); } catch { /* sem lista */ }
+      return new Response(JSON.stringify({ v: u.lista_v || 0, d: l.d || '', u: l.u || '', s: l.s || '' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
 
     if (!(await ehCliente(req, db))) return ir('/login');
