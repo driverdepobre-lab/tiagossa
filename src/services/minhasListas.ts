@@ -105,9 +105,13 @@ async function buscarTexto(url: string, prazo = 20_000): Promise<string> {
       if (e instanceof ErroDeLista) throw e;
     }
   }
+  // O servidor da lista não aceita pedidos do navegador (ou é http): o site baixa a lista por ele.
+  try { return await pedir(`/api/lista?url=${encodeURIComponent(url)}`, prazo); } catch (e) {
+    if (e instanceof ErroDeLista) throw e;
+  }
   throw new ErroDeLista(direto
-    ? 'Essa lista não abre no navegador (o servidor dela bloqueia). Use o app do iptv10reais no celular, TV ou computador.'
-    : 'Lista http não abre no site (só https). Use o app do iptv10reais no celular, TV ou computador.');
+    ? 'Essa lista não abre no navegador (o servidor dela bloqueia).'
+    : 'Lista http não abre no site e o servidor dela também recusou o acesso.');
 }
 
 export async function baixarLista(link: string): Promise<ConteudoDaLista> {
