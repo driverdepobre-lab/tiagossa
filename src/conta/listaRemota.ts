@@ -5,6 +5,7 @@
  * apagar no painel troca ou tira as listas.
  */
 import { adicionarLista, baixarLista, linkDoFormulario, listas, removerLista } from '../services/minhasListas';
+import type { ConteudoDaLista } from '../services/minhasListas';
 
 const CHAVE = 'iptv10-lista-suporte';
 
@@ -22,6 +23,19 @@ function gravarEstado(e: Estado): void {
   try { localStorage.setItem(CHAVE, JSON.stringify(e)); } catch { /* tenta de novo na próxima visita */ }
 }
 
+/** Faixa de texto no rodapé, para o motivo de uma lista não ter carregado aparecer na tela. */
+function avisar(texto: string): void {
+  try {
+    const caixa = document.createElement('div');
+    caixa.textContent = texto;
+    caixa.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#222;color:#fff;padding:12px 14px;border-radius:8px;font:14px system-ui;box-shadow:0 2px 12px #0008';
+    document.body.appendChild(caixa);
+    window.setTimeout(() => caixa.remove(), 25_000);
+  } catch { /* sem tela ainda */ }
+}
+
+const mensagem = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
 export async function aplicarListaRemota(): Promise<void> {
   try {
     const r = await fetch('/api/minha-lista', { cache: 'no-store', credentials: 'same-origin' });
@@ -31,29 +45,41 @@ export async function aplicarListaRemota(): Promise<void> {
     if (estado && estado.v === dado.v) return;
     if (!estado && !dado.v) return;
 
-    for (const id of estado?.ids ?? []) {
-      if (listas().some((l) => l.id === id)) await removerLista(id, false);
-    }
-
     const itens = [
-      { nome: 'Canais (suporte)', d: dado.d, u: dado.u, s: dado.s },
-      { nome: 'Filmes e séries (suporte)', d: dado.vd, u: dado.vu, s: dado.vs },
+      { nome: 'Canais (suporte)', rotulo: 'canais', d: dado.d, u: dado.u, s: dado.s },
+      { nome: 'Filmes e séries (suporte)', rotulo: 'filmes e séries', d: dado.vd, u: dado.vu, s: dado.vs },
     ].filter((i) => i.d);
 
-    const ids: string[] = [];
-    let completo = true;
+    // Baixa tudo antes de mexer no que já está: se der erro, a lista de agora continua.
+    const baixadas: { nome: string; link: string; conteudo: ConteudoDaLista }[] = [];
+    const falhas: string[] = [];
     for (const item of itens) {
       const montado = linkDoFormulario(item.d, item.u, item.s);
-      if ('erro' in montado) { completo = false; continue; }
+      if ('erro' in montado) { falhas.push(`${item.rotulo}: ${montado.erro}`); continue; }
       try {
-        const conteudo = await baixarLista(montado.link);
-        const lista = await adicionarLista(item.nome, montado.link, conteudo);
-        ids.push(lista.id);
+        baixadas.push({ nome: item.nome, link: montado.link, conteudo: await baixarLista(montado.link) });
       } catch (erro) {
-        // Lista que o cliente já tinha conta como feita; falha de rede tenta de novo na próxima visita.
-        if (!(erro instanceof Error && /já está adicionada/.test(erro.message))) completo = false;
+        falhas.push(`${item.rotulo}: ${mensagem(erro)}`);
       }
     }
-    gravarEstado({ v: completo ? dado.v : -1, ids });
+
+    const ids: string[] = [...(estado?.ids ?? [])];
+    if (!falhas.length) {
+      for (const id of ids.splice(0)) {
+        if (listas().some((l) => l.id === id)) await removerLista(id, false);
+      }
+    }
+    for (const item of baixadas) {
+      try {
+        const lista = await adicionarLista(item.nome, item.link, item.conteudo);
+        ids.push(lista.id);
+      } catch (erro) {
+        // Lista que o cliente já tinha conta como feita.
+        if (!/já está adicionada/.test(mensagem(erro))) falhas.push(`${item.nome}: ${mensagem(erro)}`);
+      }
+    }
+
+    gravarEstado({ v: falhas.length ? -1 : dado.v, ids });
+    if (falhas.length) avisar(`Não consegui carregar a lista do suporte (${falhas.join(' | ')}). Vou tentar de novo na próxima vez que abrir o site.`);
   } catch { /* sem rede ou sem login: nada a fazer */ }
 }
