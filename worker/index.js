@@ -78,7 +78,7 @@ async function painel(db, aviso = '') {
     try { l = JSON.parse(u.lista || '{}'); } catch { /* sem lista */ }
     return `<div class="u"><b>${esc(u.login)}</b> — ${estado}<br>
 <form method="post" action="/admin/editar">${id}<input type="date" name="validade" value="${esc(u.validade)}"><input type="password" name="senha" placeholder="Nova senha (opcional)" minlength="6" autocomplete="new-password"><button>Salvar</button></form>
-<form method="post" action="/admin/lista">${id}<input name="ld" placeholder="Link da lista ou servidor" value="${esc(l.d)}"><input name="lu" placeholder="Usuário da lista" value="${esc(l.u)}"><input name="ls" placeholder="Senha da lista" value="${esc(l.s)}"><button>Salvar lista do cliente</button></form>
+<form method="post" action="/admin/lista">${id}<b>Canais ao vivo</b><br><input name="ld" placeholder="Link da lista ou servidor" value="${esc(l.d)}"><input name="lu" placeholder="Usuário" value="${esc(l.u)}"><input name="ls" placeholder="Senha" value="${esc(l.s)}"><br><b>Filmes e séries (opcional)</b><br><input name="vd" placeholder="Link da lista ou servidor" value="${esc(l.vd)}"><input name="vu" placeholder="Usuário" value="${esc(l.vu)}"><input name="vs" placeholder="Senha" value="${esc(l.vs)}"><br><button>Salvar listas do cliente</button></form>
 <form method="post" action="/admin/bloquear">${id}<button>${u.ativo ? 'Bloquear' : 'Liberar'}</button></form>
 <form method="post" action="/admin/excluir">${id}<label><input type="checkbox" required> confirmar</label> <button>Excluir</button></form></div>`;
   }).join('');
@@ -150,8 +150,8 @@ export default {
           await derrubar();
         }
       } else if (rota === '/admin/lista') {
-        const d = campo('ld'), u = campo('lu'), sn = campo('ls');
-        const nova = d ? JSON.stringify({ d, u, s: sn }) : null;
+        const d = campo('ld'), vd = campo('vd');
+        const nova = d || vd ? JSON.stringify({ d, u: campo('lu'), s: campo('ls'), vd, vu: campo('vu'), vs: campo('vs') }) : null;
         const atual = await db.prepare('SELECT lista FROM usuarios WHERE id=?').bind(id).first();
         if ((atual?.lista ?? null) !== nova) await db.prepare('UPDATE usuarios SET lista=?, lista_v=? WHERE id=?').bind(nova, Date.now(), id).run();
       } else if (rota === '/admin/bloquear') {
@@ -169,7 +169,7 @@ export default {
       if (!u) return new Response('{}', { status: 401, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
       let l = {};
       try { l = JSON.parse(u.lista || '{}'); } catch { /* sem lista */ }
-      return new Response(JSON.stringify({ v: u.lista_v || 0, d: l.d || '', u: l.u || '', s: l.s || '' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+      return new Response(JSON.stringify({ v: u.lista_v || 0, d: l.d || '', u: l.u || '', s: l.s || '', vd: l.vd || '', vu: l.vu || '', vs: l.vs || '' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
 
     if (!(await ehCliente(req, db))) return ir('/login');
