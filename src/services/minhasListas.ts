@@ -106,12 +106,22 @@ async function buscarTexto(url: string, prazo = 20_000): Promise<string> {
     }
   }
   // O servidor da lista não aceita pedidos do navegador (ou é http): o site baixa a lista por ele.
-  try { return await pedir(`/api/lista?url=${encodeURIComponent(url)}`, prazo); } catch (e) {
+  let motivo = '';
+  try {
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), prazo + 5_000);
+    try {
+      const r = await fetch(`/api/lista?url=${encodeURIComponent(url)}`, { signal: ctrl.signal, cache: 'no-store' });
+      if (r.ok) return await lerComLimite(r);
+      motivo = (await r.text()).slice(0, 200);
+    } finally {
+      window.clearTimeout(timer);
+    }
+  } catch (e) {
     if (e instanceof ErroDeLista) throw e;
+    motivo = 'sem resposta do site';
   }
-  throw new ErroDeLista(direto
-    ? 'Essa lista não abre no navegador (o servidor dela bloqueia).'
-    : 'Lista http não abre no site e o servidor dela também recusou o acesso.');
+  throw new ErroDeLista(`Não consegui abrir a lista. Motivo: ${motivo || 'desconhecido'}`);
 }
 
 export async function baixarLista(link: string): Promise<ConteudoDaLista> {
