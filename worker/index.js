@@ -181,10 +181,10 @@ export default {
       if (!['http:', 'https:'].includes(alvo.protocol) || privado) return new Response('Endereço não permitido', { status: 400 });
       try {
         const resp = await fetch(alvo.href, { headers: { 'user-agent': 'VLC/3.0.20 LibVLC/3.0.20', accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
-        if (!resp.ok) return new Response(`O servidor da lista respondeu ${resp.status}`, { status: 502 });
+        if (!resp.ok) return new Response(`o servidor da lista respondeu ${resp.status} ao site (pode estar bloqueando o acesso)`, { status: 502 });
         return new Response(resp.body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
-      } catch {
-        return new Response('Não consegui falar com o servidor da lista', { status: 502 });
+      } catch (erro) {
+        return new Response(`o site não conseguiu falar com o servidor da lista (${String(erro && erro.message || erro).slice(0, 80)})`, { status: 502 });
       }
     }
 
