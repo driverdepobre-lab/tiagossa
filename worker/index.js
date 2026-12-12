@@ -172,6 +172,22 @@ export default {
       return new Response(JSON.stringify({ v: u.lista_v || 0, d: l.d || '', u: l.u || '', s: l.s || '', vd: l.vd || '', vu: l.vu || '', vs: l.vs || '' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
 
+    if (rota === '/api/lista') {
+      if (!(await ehCliente(req, db))) return new Response('Entre no site primeiro', { status: 401 });
+      let alvo;
+      try { alvo = new URL(url.searchParams.get('url') || ''); } catch { return new Response('Endereço inválido', { status: 400 }); }
+      const nome = alvo.hostname.toLowerCase();
+      const privado = /^(localhost|.*\.local|.*\.internal)$/.test(nome) || /^(127\.|10\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(nome) || nome.includes(':') || nome.startsWith('[');
+      if (!['http:', 'https:'].includes(alvo.protocol) || privado) return new Response('Endereço não permitido', { status: 400 });
+      try {
+        const resp = await fetch(alvo.href, { headers: { 'user-agent': 'VLC/3.0.20 LibVLC/3.0.20', accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+        if (!resp.ok) return new Response(`O servidor da lista respondeu ${resp.status}`, { status: 502 });
+        return new Response(resp.body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      } catch {
+        return new Response('Não consegui falar com o servidor da lista', { status: 502 });
+      }
+    }
+
     if (!(await ehCliente(req, db))) return ir('/login');
     const r = await env.ASSETS.fetch(req);
     const resposta = new Response(r.body, r);
