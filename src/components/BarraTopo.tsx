@@ -12,6 +12,8 @@ import { useAdultMode } from '../contexts/adultoContexto';
 import { assinar, atual as atualRadio, parar as pararRadio } from '../services/radioPlayer';
 import './AppHeader.css';
 import './BarraTopo.css';
+import '../plataforma/instalar.css';
+import { instalarApp, usePodeInstalar } from '../plataforma/instalar';
 import { abrirEscolha, assinar as assinarPerfis, ativo as perfilAtivo, versaoAtual as versaoPerfis } from '../perfis/perfis';
 import { Avatar } from '../perfis/EscolhaPerfil';
 import { conferirSenha } from '../perfis/parental';
@@ -53,6 +55,7 @@ interface BarraTopoProps {
 export const BarraTopo = memo(function BarraTopo({ visible: visibleProp, autoHide }: BarraTopoProps = {}) {
   const { isAdultUnlocked, unlockAdult, lockAdult } = useAdultMode();
   const navigate = useNavigate();
+  const podeInstalar = usePodeInstalar();
   const radio = useSyncExternalStore(assinar, atualRadio);
   useSyncExternalStore(assinarPerfis, versaoPerfis);
   const perfil = perfilAtivo();
@@ -241,6 +244,14 @@ export const BarraTopo = memo(function BarraTopo({ visible: visibleProp, autoHid
         </nav>
 
         <div className="barra-direita">
+          {podeInstalar && (
+            <button className="barra-instalar" onClick={() => { void instalarApp(); }} title="Instalar o app na tela inicial" aria-label="Instalar o app">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12" /><path d="M7 11l5 5 5-5" /><path d="M5 21h14" />
+              </svg>
+              <span>Instalar app</span>
+            </button>
+          )}
           {radio.radio && radio.estado !== 'erro' && (
             <div className="barra-radio" title={radio.radio.nome}>
               <button

@@ -1,0 +1,69 @@
+.barra-instalar {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #4ff3e0, #a35cf0, #ff4fa3, #4ff3e0);
+  background-size: 250% 100%;
+  color: #0a0a0a;
+  font: 800 13px/1 system-ui, sans-serif;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(79, 243, 224, 0.7), 0 0 26px rgba(163, 92, 240, 0.55);
+  animation: instalar-cores 3s linear infinite, instalar-pulso 1.8s ease-in-out infinite;
+}
+/* Faixa de luz que atravessa o botão. */
+.barra-instalar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+  animation: instalar-brilho 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.barra-instalar svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  animation: instalar-pula 1.4s ease-in-out infinite;
+}
+.barra-instalar:hover,
+.barra-instalar:focus-visible {
+  filter: brightness(1.12);
+  transform: scale(1.05);
+}
+.barra-instalar:active { transform: scale(0.97); }
+
+@keyframes instalar-cores {
+  from { background-position: 0% 0; }
+  to { background-position: 250% 0; }
+}
+@keyframes instalar-pulso {
+  0%, 100% { box-shadow: 0 0 10px rgba(79, 243, 224, 0.6), 0 0 22px rgba(163, 92, 240, 0.45); }
+  50% { box-shadow: 0 0 18px rgba(79, 243, 224, 1), 0 0 38px rgba(163, 92, 240, 0.85); }
+}
+@keyframes instalar-brilho {
+  0% { left: -60%; }
+  55%, 100% { left: 130%; }
+}
+@keyframes instalar-pula {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(2px); }
+}
+
+@media (max-width: 420px) {
+  .barra-instalar { padding: 9px 11px; }
+  .barra-instalar span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-instalar, .barra-instalar::after, .barra-instalar svg { animation: none; }
+}
