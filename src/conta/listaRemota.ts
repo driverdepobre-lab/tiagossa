@@ -1,22 +1,27 @@
 /**
- * Listas adicionadas pelo suporte: o administrador guarda, no painel, as listas que o
- * próprio cliente passou (canais ao vivo e, se houver, filmes e séries), e elas entram
- * sozinhas na conta dele ao abrir o site. Só roda para quem entrou com login; mudar ou
- * apagar no painel troca ou tira as listas.
+ * Listas adicionadas pelo suporte: o administrador guarda, no painel, o que o próprio
+ * cliente passou (canais ao vivo e, se houver, filmes e séries), e isso entra sozinho na
+ * conta dele ao abrir o site. Só roda para quem entrou com login; mudar ou apagar no
+ * painel troca ou tira o que foi colocado.
+ *
+ * Cada campo aceita: o endereço de um catálogo (Ajustes > Listas), um link M3U, ou um
+ * servidor com usuário e senha (Minhas listas). Usuário e senha em branco são ignorados.
  */
 import { adicionarLista, baixarLista, linkDoFormulario, listas, removerLista } from '../services/minhasListas';
 import type { ConteudoDaLista } from '../services/minhasListas';
+import { apagarDadosDa, definirLink, linkCanais, linkFilmes, normalizarEndereco, testarEndereco } from '../services/listas';
+import type { Lista } from '../services/listas';
 
 const CHAVE = 'iptv10-lista-suporte';
 
-interface Estado { v: number; ids: string[] }
+interface Estado { v: number; ids: string[]; cat: Partial<Record<Lista, string>> }
 
 function lerEstado(): Estado | null {
   try {
     const e = JSON.parse(localStorage.getItem(CHAVE) || 'null');
     if (!e) return null;
     // Versão anterior guardava um só id.
-    return { v: Number(e.v) || 0, ids: Array.isArray(e.ids) ? e.ids : e.id ? [e.id] : [] };
+    return { v: Number(e.v) || 0, ids: Array.isArray(e.ids) ? e.ids : e.id ? [e.id] : [], cat: e.cat && typeof e.cat === 'object' ? e.cat : {} };
   } catch { return null; }
 }
 function gravarEstado(e: Estado): void {
@@ -35,6 +40,7 @@ function avisar(texto: string): void {
 }
 
 const mensagem = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+const atual = (lista: Lista): string => (lista === 'canais' ? linkCanais() : linkFilmes());
 
 export async function aplicarListaRemota(): Promise<void> {
   try {
@@ -46,14 +52,23 @@ export async function aplicarListaRemota(): Promise<void> {
     if (!estado && !dado.v) return;
 
     const itens = [
-      { nome: 'Canais (suporte)', rotulo: 'canais', d: dado.d, u: dado.u, s: dado.s },
-      { nome: 'Filmes e séries (suporte)', rotulo: 'filmes e séries', d: dado.vd, u: dado.vu, s: dado.vs },
+      { lista: 'canais' as Lista, nome: 'Canais (suporte)', rotulo: 'canais', d: (dado.d || '').trim(), u: (dado.u || '').trim(), s: (dado.s || '').trim() },
+      { lista: 'filmes' as Lista, nome: 'Filmes e séries (suporte)', rotulo: 'filmes e séries', d: (dado.vd || '').trim(), u: (dado.vu || '').trim(), s: (dado.vs || '').trim() },
     ].filter((i) => i.d);
 
-    // Baixa tudo antes de mexer no que já está: se der erro, a lista de agora continua.
+    // 1) Endereço de catálogo (Ajustes > Listas): só vale sem usuário e senha e se o endereço responde como catálogo.
+    const catalogos: Partial<Record<Lista, string>> = {};
+    const restantes: typeof itens = [];
+    for (const item of itens) {
+      const base = !item.u && !item.s ? normalizarEndereco(item.d) : null;
+      if (base && await testarEndereco(item.lista, base)) catalogos[item.lista] = base;
+      else restantes.push(item);
+    }
+
+    // 2) Link M3U ou servidor com usuário e senha (Minhas listas). Baixa tudo antes de mexer no que já está.
     const baixadas: { nome: string; link: string; conteudo: ConteudoDaLista }[] = [];
     const falhas: string[] = [];
-    for (const item of itens) {
+    for (const item of restantes) {
       const montado = linkDoFormulario(item.d, item.u, item.s);
       if ('erro' in montado) { falhas.push(`${item.rotulo}: ${montado.erro}`); continue; }
       try {
@@ -68,6 +83,15 @@ export async function aplicarListaRemota(): Promise<void> {
       for (const id of ids.splice(0)) {
         if (listas().some((l) => l.id === id)) await removerLista(id, false);
       }
+      // Catálogo que o suporte colocou antes e não está mais no painel: sai, se ainda é o mesmo.
+      for (const lista of ['canais', 'filmes'] as const) {
+        const antigo = estado?.cat?.[lista];
+        if (antigo && !catalogos[lista] && atual(lista) === antigo) { apagarDadosDa(lista); definirLink(lista, ''); }
+      }
+    }
+    for (const lista of ['canais', 'filmes'] as const) {
+      const base = catalogos[lista];
+      if (base && atual(lista) !== base) { apagarDadosDa(lista); definirLink(lista, base); }
     }
     for (const item of baixadas) {
       try {
@@ -79,7 +103,7 @@ export async function aplicarListaRemota(): Promise<void> {
       }
     }
 
-    gravarEstado({ v: falhas.length ? -1 : dado.v, ids });
+    gravarEstado({ v: falhas.length ? -1 : dado.v, ids, cat: catalogos });
     if (falhas.length) avisar(`Não consegui carregar a lista do suporte (${falhas.join(' | ')}). Vou tentar de novo na próxima vez que abrir o site.`);
   } catch { /* sem rede ou sem login: nada a fazer */ }
 }
