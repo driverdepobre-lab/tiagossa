@@ -91,10 +91,11 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const rota = url.pathname.replace(/\/+$/, '') || '/';
-    if (LIBERADOS.has(rota)) return env.ASSETS.fetch(req);
-    // Desliga o service worker antigo, que guardaria o site no aparelho e pularia o login.
+    if (LIBERADOS.has(rota) || rota.startsWith('/icons/')) return env.ASSETS.fetch(req);
+    // Service worker mínimo: limpa o que o antigo guardou e deixa o navegador oferecer a instalação.
+    // Não guarda nada, então o login continua valendo em todo acesso.
     if (rota === '/sw.js') {
-      return new Response("self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));",
+      return new Response("self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(n=>caches.delete(n)))).then(()=>self.clients.claim())));self.addEventListener('fetch',()=>{});",
         { headers: { 'content-type': 'text/javascript', 'cache-control': 'no-store' } });
     }
 
