@@ -6,10 +6,10 @@
  * política de privacidade com contato.
  */
 export const SITE = {
-  nome: 'iptv10reais',
-  nomeCompleto: 'iptv10reais',
+  nome: 'IPTV 10 Pila',
+  nomeCompleto: 'IPTV 10 Pila',
   /** Pessoa ou empresa responsável pelo aplicativo (aparece nos Termos e na Privacidade). */
-  responsavel: 'iptv10reais',
+  responsavel: 'IPTV 10 Pila',
   /** E-mail de suporte e privacidade. Vazio = a página manda usar o canal de suporte do app. */
   email: '',
   endereco: '',

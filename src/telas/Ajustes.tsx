@@ -26,6 +26,7 @@ import type { Channel } from '../types/channel';
 import './Ajustes.css';
 import { IconeMaterial, type NomeIcone } from '../components/IconeMaterial';
 import { MinhasListas } from './MinhasListas';
+import { listasOcultas } from '../conta/listaRemota';
 import { ContaSaimo, useConta } from '../conta/ContaSaimo';
 import { abrirEscolha, assinar as assinarPerfis, ativo as perfilAtivo, definirPerguntar, perfis as listaPerfis, perguntarAoAbrir, versaoAtual as versaoPerfis } from '../perfis/perfis';
 import { Avatar } from '../perfis/EscolhaPerfil';
@@ -68,7 +69,6 @@ type IdGrupo = 'conta' | 'listas' | 'reproducao' | 'legendas' | 'aparencia' | 'p
 
 /** Os grupos da tela de Ajustes: ela abre com a lista deles e cada um tem a própria página (#grupo). */
 const GRUPOS: { id: IdGrupo; nome: string; sobre: string; icone: NomeIcone; semKids?: boolean }[] = [
-  { id: 'conta', nome: 'Conta iptv10reais', sobre: 'Perfis, listas e favoritos em todos os aparelhos', icone: 'pessoa', semKids: true },
   { id: 'listas', nome: 'Listas e conteúdo', sobre: 'Endereços, Minhas listas, addons, importar e exportar', icone: 'lista' },
   { id: 'reproducao', nome: 'Reprodução', sobre: 'Ao iniciar, nitidez, volume e atraso do ao vivo', icone: 'reproducao' },
   { id: 'legendas', nome: 'Legendas', sobre: 'Fonte, tamanho, cor, fundo e posição', icone: 'legendas' },
@@ -200,7 +200,7 @@ function AjustesConteudo() {
   };
 
   const grupoAberto = grupoDoEndereco(location.hash);
-  const g = GRUPOS.find((x) => x.id === grupoAberto && (!x.semKids || !perfil.kids));
+  const g = GRUPOS.find((x) => x.id === grupoAberto && (!x.semKids || !perfil.kids) && !(x.id === 'listas' && listasOcultas()));
 
   // Ao entrar num grupo, o foco vai ao primeiro ajuste dele; ao sair, volta ao grupo na lista.
   useEffect(() => {
@@ -224,7 +224,7 @@ function AjustesConteudo() {
         {!g && (<>
           <h1 className="tela-titulo">Ajustes</h1>
             <nav className="ajustes-grupos" aria-label="Grupos de ajustes">
-            {GRUPOS.filter((x) => !x.semKids || !perfil.kids).map((x, n) => (
+            {GRUPOS.filter((x) => (!x.semKids || !perfil.kids) && !(x.id === 'listas' && listasOcultas())).map((x, n) => (
               <button key={x.id} type="button" data-grupo={x.id}
                 className={`ajustes-grupo-botao${x.id === 'conta' && !conta.token ? ' destaque' : ''}`}
                 autoFocus={n === 0}
@@ -266,7 +266,7 @@ function AjustesConteudo() {
                   <h2>Addons &amp; Debrid (Protocolo Stremio)</h2>
                   <p>
                     Instale addons compatíveis com o protocolo Stremio e configure contas Debrid (TorBox, Real-Debrid,
-                    AllDebrid, Premiumize) diretamente neste navegador, sem passar pelos servidores do iptv10reais.
+                    AllDebrid, Premiumize) diretamente neste navegador, sem passar pelos servidores do IPTV 10 Pila.
                   </p>
                   <p style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.72)' }}>
                     {addons.filter((a) => a.enabled).length} addon(s) ativo(s) ·{' '}
@@ -282,7 +282,7 @@ function AjustesConteudo() {
                 <AddonsModal aberta={addonsAberto} aoFechar={() => setAddonsAberto(false)} />
                 <section className="ajustes-bloco">
                   <h2>Exportar canais e importar catálogo (.txt)</h2>
-                  <p>Exporte seus canais favoritos em .m3u, ou importe um catálogo .txt no formato do iptv10reais. Para uma lista .m3u use "Minhas listas".</p>
+                  <p>Exporte seus canais favoritos em .m3u, ou importe um catálogo .txt no formato do IPTV 10 Pila. Para uma lista .m3u use "Minhas listas".</p>
                   <div className="ajustes-botoes">
                     <button className="ajustes-botao" onClick={handleExportarTodos}>Exportar todos os canais (M3U)</button>
                     <button className="ajustes-botao" onClick={handleExportarFavoritos}>Exportar favoritos (M3U)</button>

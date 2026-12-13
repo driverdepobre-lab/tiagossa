@@ -889,7 +889,7 @@ export const VideoPlayer = memo(function VideoPlayer({
 
   useMediaSession({
     titulo: channel?.name,
-    subtitulo: 'Ao vivo · iptv10reais',
+    subtitulo: 'Ao vivo · IPTV 10 Pila',
     capa: channel?.logo,
     aoTocar: retomar,
     // Pausar pelos fones ou pela tela de bloqueio também não para o ao vivo.

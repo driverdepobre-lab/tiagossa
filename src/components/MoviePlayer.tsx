@@ -361,7 +361,7 @@ export const MoviePlayer = memo(function MoviePlayer({ movie, onBack, seriesInfo
 
     const carregarProgresso = () => {
       if (!atual()) return;
-      // Sem o ponto deste vídeo: o que veio de outro aparelho (Conta iptv10reais), pelo título.
+      // Sem o ponto deste vídeo: o que veio de outro aparelho (Conta IPTV 10 Pila), pelo título.
       const salvo = Number(localStorage.getItem(`movie-progress-${movie.id}`))
         || posicaoDoAndamento(movie.origem, movie.seasonNumber, movie.episodeNumber);
       if (Number.isFinite(salvo) && salvo > 0 && Number.isFinite(video.duration) && salvo < video.duration - 5) {
@@ -1319,7 +1319,7 @@ export const MoviePlayer = memo(function MoviePlayer({ movie, onBack, seriesInfo
 
   useMediaSession({
     titulo: movie?.name,
-    subtitulo: seriesInfo?.seriesName ?? 'iptv10reais',
+    subtitulo: seriesInfo?.seriesName ?? 'IPTV 10 Pila',
     capa: movie?.origem?.capa || undefined,
     aoTocar: () => { void videoRef.current?.play(); },
     aoPausar: () => videoRef.current?.pause(),

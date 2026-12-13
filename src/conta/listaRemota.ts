@@ -107,3 +107,9 @@ export async function aplicarListaRemota(): Promise<void> {
     if (falhas.length) avisar(`Não consegui carregar a lista do suporte (${falhas.join(' | ')}). Vou tentar de novo na próxima vez que abrir o site.`);
   } catch { /* sem rede ou sem login: nada a fazer */ }
 }
+
+/** Verdadeiro quando o suporte já colocou a lista na conta: a tela de listas dos Ajustes fica escondida do cliente. */
+export function listasOcultas(): boolean {
+  const e = lerEstado();
+  return !!e && (e.ids.length > 0 || Object.keys(e.cat).length > 0);
+}

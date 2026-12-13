@@ -116,7 +116,7 @@ function TVPage() {
   // A grade vem do endereço de canais que a pessoa informou (ver `useCanais`).
   const channels = useCanais();
   const listas = useListas();
-  // Sem endereço do iptv10reais mas com lista própria (M3U ou usuário e senha), o Ao vivo funciona.
+  // Sem endereço do IPTV 10 Pila mas com lista própria (M3U ou usuário e senha), o Ao vivo funciona.
   const temMinhas = useTemMinhasListas();
   const temCanais = !!listas.canais || temMinhas;
 
@@ -634,19 +634,19 @@ function ehTelaDoApp(caminho: string): boolean {
 
 // Layout principal que gerencia scroll e título/canonical de SEO por rota
 const TITULOS_POR_ROTA: Record<string, string> = {
-  '/': 'iptv10reais — Player para Navegador, TV Box, Celular, PC e Roku',
-  '/home': 'Início · iptv10reais',
-  '/tv': 'TV ao Vivo · iptv10reais',
-  '/movies': 'Filmes, Séries, Animes e Doramas · iptv10reais',
-  '/radios': 'Rádios ao Vivo · iptv10reais',
-  '/eventos': 'Jogos e Eventos ao Vivo · iptv10reais',
-  '/busca': 'Buscar Canais, Filmes e Séries · iptv10reais',
-  '/favoritos': 'Favoritos · iptv10reais',
-  '/ajustes': 'Ajustes e Listas · iptv10reais',
-  '/suporte': 'Suporte e Ajuda · iptv10reais',
-  '/privacidade': 'Política de Privacidade · iptv10reais',
-  '/termos': 'Termos de Uso · iptv10reais',
-  '/conteudo': 'Política de Conteúdo e DMCA · iptv10reais',
+  '/': 'IPTV 10 Pila — Player para Navegador, TV Box, Celular, PC e Roku',
+  '/home': 'Início · IPTV 10 Pila',
+  '/tv': 'TV ao Vivo · IPTV 10 Pila',
+  '/movies': 'Filmes, Séries, Animes e Doramas · IPTV 10 Pila',
+  '/radios': 'Rádios ao Vivo · IPTV 10 Pila',
+  '/eventos': 'Jogos e Eventos ao Vivo · IPTV 10 Pila',
+  '/busca': 'Buscar Canais, Filmes e Séries · IPTV 10 Pila',
+  '/favoritos': 'Favoritos · IPTV 10 Pila',
+  '/ajustes': 'Ajustes e Listas · IPTV 10 Pila',
+  '/suporte': 'Suporte e Ajuda · IPTV 10 Pila',
+  '/privacidade': 'Política de Privacidade · IPTV 10 Pila',
+  '/termos': 'Termos de Uso · IPTV 10 Pila',
+  '/conteudo': 'Política de Conteúdo e DMCA · IPTV 10 Pila',
 };
 
 function AppLayout() {
@@ -656,7 +656,7 @@ function AppLayout() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const p = location.pathname;
-    const titulo = TITULOS_POR_ROTA[p] || (p.startsWith('/tv/') ? 'TV ao Vivo · iptv10reais' : 'iptv10reais');
+    const titulo = TITULOS_POR_ROTA[p] || (p.startsWith('/tv/') ? 'TV ao Vivo · IPTV 10 Pila' : 'IPTV 10 Pila');
     document.title = titulo;
     const linkCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (linkCanonical) {

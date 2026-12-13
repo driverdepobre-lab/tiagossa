@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PAGINAS_LEGAIS, SITE } from './config';
 
-/** Marca do iptv10reais (ícone do app + nome). */
+/** Marca do IPTV 10 Pila (ícone do app + nome). */
 function Marca() {
   return (
-    <Link to="/home" className="marca" aria-label="iptv10reais, página inicial">
+    <Link to="/home" className="marca" aria-label="IPTV 10 Pila, página inicial">
       <img src="/icons/icon-192.png" alt="" width="34" height="34" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
-      <span>iptv10reais<b>TV</b></span>
+      <span>IPTV 10 Pila</span>
     </Link>
   );
 }
@@ -52,7 +52,7 @@ export function Rodape() {
         <div>
           <Marca />
           <p className="rodape-texto">
-            Player para as listas e os links que você adiciona. O iptv10reais é só o reprodutor:
+            Player para as listas e os links que você adiciona. O IPTV 10 Pila é só o reprodutor:
             não fornece, não hospeda e não distribui canais, filmes ou séries.
           </p>
           <p className="rodape-selo">Feito no Brasil · v{SITE.versaoDoTexto} dos textos legais</p>
@@ -68,7 +68,7 @@ export function Rodape() {
       </div>
       <div className="miolo rodape-fim">
         <span>© {new Date().getFullYear()} {SITE.nomeCompleto}. Todos os direitos reservados.</span>
-        <span>Nomes de marcas citados pertencem aos seus respectivos donos. O iptv10reais não tem relação com eles.</span>
+        <span>Nomes de marcas citados pertencem aos seus respectivos donos. O IPTV 10 Pila não tem relação com eles.</span>
       </div>
     </footer>
   );

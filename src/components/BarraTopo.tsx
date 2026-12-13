@@ -206,7 +206,7 @@ export const BarraTopo = memo(function BarraTopo({ visible: visibleProp, autoHid
           }, 300);
         }}
       >
-        <button className="barra-logo" onClick={aoClicarLogo} aria-label="iptv10reais — início">
+        <button className="barra-logo" onClick={aoClicarLogo} aria-label="IPTV 10 Pila — início">
           <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="barraLogoGrad" x1="5" y1="5" x2="27" y2="24" gradientUnits="userSpaceOnUse">
@@ -216,7 +216,7 @@ export const BarraTopo = memo(function BarraTopo({ visible: visibleProp, autoHid
             <path d="M5 8a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8Z" fill="url(#barraLogoGrad)" />
             <path d="M12 12l9 4-9 4V12Z" fill="#fff" />
           </svg>
-          <span>iptv10reais<b>TV</b></span>
+          <span>IPTV 10 Pila</span>
           {isAdultUnlocked && <em className="adult-badge">+18</em>}
         </button>
 

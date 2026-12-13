@@ -28,7 +28,7 @@ export function useMediaSession(opcoes: {
       try {
         ms.metadata = new MediaMetadata({
           title: titulo,
-          artist: subtitulo ?? 'iptv10reais',
+          artist: subtitulo ?? 'IPTV 10 Pila',
           artwork: capa ? [{ src: capa, sizes: '512x512' }] : [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
         });
       } catch { /* sem suporte completo */ }

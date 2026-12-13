@@ -67,10 +67,10 @@ export function Privacidade() {
       id: 'quem', titulo: 'Quem somos e a quem este texto se aplica',
       corpo: (
         <>
-          <p>Esta Política de Privacidade explica como o <strong>{SITE.nomeCompleto}</strong> (o “iptv10reais”, o “aplicativo” ou “nós”) trata informações quando você usa os nossos aplicativos
+          <p>Esta Política de Privacidade explica como o <strong>{SITE.nomeCompleto}</strong> (o “IPTV 10 Pila”, o “aplicativo” ou “nós”) trata informações quando você usa os nossos aplicativos
             (Android, Android TV e TV Box, Samsung Tizen, LG webOS, Roku, Mac, Windows e, em breve, iPhone e iPad) e o site <strong>{SITE.endereco.replace('https://', '')}</strong>.</p>
           <p>O responsável pelo aplicativo é <strong>{SITE.responsavel}</strong>. Para qualquer assunto sobre privacidade, fale conosco por <Contato />.</p>
-          <p>O iptv10reais é um <strong>reprodutor de mídia</strong>: ele não fornece conteúdo e foi desenhado para coletar o mínimo possível sobre você. Esta política vale para as versões 3.0 e posteriores.</p>
+          <p>O IPTV 10 Pila é um <strong>reprodutor de mídia</strong>: ele não fornece conteúdo e foi desenhado para coletar o mínimo possível sobre você. Esta política vale para as versões 3.0 e posteriores.</p>
         </>
       ),
     },
@@ -78,11 +78,11 @@ export function Privacidade() {
       id: 'nao-coletamos', titulo: 'O que nós NÃO coletamos',
       corpo: (
         <>
-          <p>Não existe conta, cadastro ou login no iptv10reais. Por isso, <strong>nós não coletamos nem recebemos</strong>:</p>
+          <p>Não existe conta, cadastro ou login no IPTV 10 Pila. Por isso, <strong>nós não coletamos nem recebemos</strong>:</p>
           <ul>
             <li>nome, e-mail, telefone, endereço, documentos ou qualquer dado de cadastro;</li>
             <li>localização, contatos, fotos, arquivos pessoais, microfone ou câmera;</li>
-            <li>identificadores de publicidade e dados para anúncios (o iptv10reais não exibe anúncios);</li>
+            <li>identificadores de publicidade e dados para anúncios (o IPTV 10 Pila não exibe anúncios);</li>
             <li>dados de uso, de análise (analytics), de comportamento ou de navegação dentro do aplicativo;</li>
             <li>o conteúdo que você assiste, os canais que você abre ou as listas que você adiciona;</li>
             <li>relatórios de falha enviados automaticamente.</li>
@@ -111,28 +111,28 @@ export function Privacidade() {
       id: 'internet', titulo: 'Como o aplicativo usa a internet (e quem pode ver o seu IP)',
       corpo: (
         <>
-          <p>Ao se conectar a qualquer servidor, o seu endereço IP e as informações técnicas normais de uma conexão (como o tipo de aparelho) ficam visíveis para <strong>esse servidor</strong>. O iptv10reais se conecta a:</p>
+          <p>Ao se conectar a qualquer servidor, o seu endereço IP e as informações técnicas normais de uma conexão (como o tipo de aparelho) ficam visíveis para <strong>esse servidor</strong>. O IPTV 10 Pila se conecta a:</p>
           <ul>
             <li><strong>O servidor da sua lista.</strong> É o provedor que <em>você</em> escolheu. É ele que entrega os canais, filmes e séries. Ele tem a sua própria política de privacidade, sobre a qual não temos controle;</li>
             <li><strong>The Movie Database (TMDB)</strong>, para obter capas, sinopses, elenco e notas de filmes e séries. Esse serviço é de terceiros e recebe o seu IP quando as imagens são carregadas;</li>
             <li><strong>Serviços públicos de placar e agenda esportiva</strong>, para a tela de Jogos;</li>
             <li><strong>GitHub</strong>, para avisar sobre versões novas e baixar a atualização, nos aplicativos instalados fora das lojas;</li>
             <li><strong>Cloudflare</strong>, que hospeda este site e funções de apoio do site, e cujo serviço de DNS seguro (1.1.1.1) pode ser usado pelo aplicativo Android para resolver nomes de servidores. O DNS vê os nomes de domínio consultados, não o conteúdo;</li>
-            <li><strong>Doação por Pix direto</strong>, se você decidir apoiar o projeto. Não há página de terceiros nem intermediário: o Pix é feito no aplicativo do seu próprio banco, direto para o desenvolvedor. Nenhum dado seu ou de pagamento passa pelo aplicativo do iptv10reais.</li>
+            <li><strong>Doação por Pix direto</strong>, se você decidir apoiar o projeto. Não há página de terceiros nem intermediário: o Pix é feito no aplicativo do seu próprio banco, direto para o desenvolvedor. Nenhum dado seu ou de pagamento passa pelo aplicativo do IPTV 10 Pila.</li>
           </ul>
           <p>No <strong>site</strong>, alguns pedidos de vídeo ou de lista podem passar por uma função de repasse (proxy) do próprio site, apenas para contornar restrições do navegador. Ela repassa o conteúdo e <strong>não armazena</strong> o que você assiste nem o endereço da sua lista.</p>
         </>
       ),
     },
     {
-      id: 'connect', titulo: 'iptv10reais Connect (entre os seus aparelhos)',
+      id: 'connect', titulo: 'IPTV 10 Pila Connect (entre os seus aparelhos)',
       corpo: (
         <>
-          <p>O iptv10reais Connect liga os seus aparelhos <strong>dentro da mesma rede local (Wi-Fi)</strong>. Com ele, o celular vira controle remoto da TV, digita textos por você e sincroniza favoritos, progresso e listas entre os seus aparelhos.</p>
+          <p>O IPTV 10 Pila Connect liga os seus aparelhos <strong>dentro da mesma rede local (Wi-Fi)</strong>. Com ele, o celular vira controle remoto da TV, digita textos por você e sincroniza favoritos, progresso e listas entre os seus aparelhos.</p>
           <ul>
-            <li>A comunicação acontece diretamente entre os aparelhos, na sua rede. <strong>Não existe servidor iptv10reais no meio</strong> e nada é enviado para a internet por causa dele;</li>
+            <li>A comunicação acontece diretamente entre os aparelhos, na sua rede. <strong>Não existe servidor IPTV 10 Pila no meio</strong> e nada é enviado para a internet por causa dele;</li>
             <li>Por isso o aplicativo pode pedir permissão de “rede local” (iOS e Android) para encontrar os seus outros aparelhos;</li>
-            <li>Use o iptv10reais Connect apenas em redes em que você confia. Qualquer aparelho com o iptv10reais na mesma rede pode tentar se conectar, e você aprova o pareamento.</li>
+            <li>Use o IPTV 10 Pila Connect apenas em redes em que você confia. Qualquer aparelho com o IPTV 10 Pila na mesma rede pode tentar se conectar, e você aprova o pareamento.</li>
           </ul>
         </>
       ),
@@ -141,7 +141,7 @@ export function Privacidade() {
       id: 'telemetria', titulo: 'Diagnósticos, análise e anúncios',
       corpo: (
         <>
-          <p>O iptv10reais <strong>não envia dados de uso, de análise nem relatórios de falha</strong>. Também não exibe anúncios nem usa publicidade segmentada.</p>
+          <p>O IPTV 10 Pila <strong>não envia dados de uso, de análise nem relatórios de falha</strong>. Também não exibe anúncios nem usa publicidade segmentada.</p>
           <p>Versões antigas de alguns aplicativos podiam enviar, para uma pequena amostra de aparelhos, dados técnicos anônimos (um identificador aleatório, a versão do aplicativo, o modelo do aparelho e erros). Esse recurso <strong>foi desativado</strong> e não existe nas versões atuais.</p>
         </>
       ),
@@ -167,8 +167,8 @@ export function Privacidade() {
       id: 'seguranca', titulo: 'Segurança',
       corpo: (
         <>
-          <p>Mantemos as suas informações no seu aparelho, e isso reduz a superfície de risco. Mesmo assim, recomendamos: manter o aparelho bloqueado com senha ou biometria; não compartilhar o link ou as credenciais da sua lista; usar apenas redes Wi-Fi de confiança com o iptv10reais Connect; e atualizar o aplicativo.</p>
-          <p>Nenhum sistema é 100% seguro, e o iptv10reais não se responsabiliza por incidentes nos servidores de listas de terceiros.</p>
+          <p>Mantemos as suas informações no seu aparelho, e isso reduz a superfície de risco. Mesmo assim, recomendamos: manter o aparelho bloqueado com senha ou biometria; não compartilhar o link ou as credenciais da sua lista; usar apenas redes Wi-Fi de confiança com o IPTV 10 Pila Connect; e atualizar o aplicativo.</p>
+          <p>Nenhum sistema é 100% seguro, e o IPTV 10 Pila não se responsabiliza por incidentes nos servidores de listas de terceiros.</p>
         </>
       ),
     },
@@ -176,7 +176,7 @@ export function Privacidade() {
       id: 'criancas', titulo: 'Crianças e controle parental',
       corpo: (
         <>
-          <p>O iptv10reais não é direcionado a crianças menores de 13 anos e não coleta dados de ninguém, inclusive de crianças. O aplicativo oferece um <strong>controle parental local</strong>: seções restritas ficam protegidas por um código que só você define, guardado no aparelho.</p>
+          <p>O IPTV 10 Pila não é direcionado a crianças menores de 13 anos e não coleta dados de ninguém, inclusive de crianças. O aplicativo oferece um <strong>controle parental local</strong>: seções restritas ficam protegidas por um código que só você define, guardado no aparelho.</p>
           <p>O conteúdo exibido vem da lista do usuário. Responsáveis devem avaliar o que é adequado às crianças da casa.</p>
         </>
       ),
@@ -216,7 +216,7 @@ export function Privacidade() {
           <h3>Permissões usadas</h3>
           <ul>
             <li><strong>Internet / estado da rede</strong>: reproduzir vídeo e baixar listas e metadados;</li>
-            <li><strong>Rede local</strong>: iptv10reais Connect (encontrar os seus aparelhos na mesma rede);</li>
+            <li><strong>Rede local</strong>: IPTV 10 Pila Connect (encontrar os seus aparelhos na mesma rede);</li>
             <li><strong>Notificações e serviço em primeiro plano</strong> (Android): controles de rádio e vídeo em segundo plano e progresso de downloads para assistir offline;</li>
             <li><strong>Arquivos e mídia</strong> (Android, Windows, Mac): somente para você escolher um arquivo de lista (.m3u) ou salvar um download. O aplicativo não lê as suas fotos nem arquivos pessoais por conta própria;</li>
             <li><strong>Impedir que a tela apague</strong>: manter a tela ligada durante a reprodução.</li>
@@ -242,7 +242,7 @@ export function Privacidade() {
       destaque={
         <Destaque titulo="Resumo rápido">
           <ul>
-            <li>O iptv10reais <b>não pede cadastro</b> e <b>não coleta dados pessoais</b>.</li>
+            <li>O IPTV 10 Pila <b>não pede cadastro</b> e <b>não coleta dados pessoais</b>.</li>
             <li>Favoritos, progresso e listas ficam <b>só no seu aparelho</b>.</li>
             <li>Sem anúncios, sem rastreadores e sem envio de dados de uso.</li>
             <li>O app se conecta ao servidor da <b>sua</b> lista. Esse provedor tem a política dele.</li>
@@ -259,22 +259,22 @@ export function Termos() {
   const secoes: SecaoDef[] = [
     { id: 'aceite', titulo: 'Aceitação',
       corpo: <p>Ao instalar ou usar o {SITE.nomeCompleto}, você concorda com estes Termos de Uso e com a <Link to="/privacidade">Política de Privacidade</Link>. Se não concordar, não use o aplicativo.</p> },
-    { id: 'o-que-e', titulo: 'O que é o iptv10reais',
+    { id: 'o-que-e', titulo: 'O que é o IPTV 10 Pila',
       corpo: (
         <>
-          <p>O iptv10reais é um <strong>aplicativo reprodutor de mídia</strong> e um ecossistema de ferramentas (aplicativos, site e iptv10reais Connect) que organiza e reproduz conteúdo a partir de fontes que <strong>o próprio usuário informa</strong>, como listas M3U e contas com servidor, usuário e senha fornecidas por terceiros.</p>
-          <p><strong>O iptv10reais não fornece, não hospeda, não vende, não distribui e não é afiliado a nenhum canal, filme, série, rádio ou provedor de conteúdo.</strong> O aplicativo é instalado sem conteúdo.</p>
+          <p>O IPTV 10 Pila é um <strong>aplicativo reprodutor de mídia</strong> e um ecossistema de ferramentas (aplicativos, site e IPTV 10 Pila Connect) que organiza e reproduz conteúdo a partir de fontes que <strong>o próprio usuário informa</strong>, como listas M3U e contas com servidor, usuário e senha fornecidas por terceiros.</p>
+          <p><strong>O IPTV 10 Pila não fornece, não hospeda, não vende, não distribui e não é afiliado a nenhum canal, filme, série, rádio ou provedor de conteúdo.</strong> O aplicativo é instalado sem conteúdo.</p>
         </>
       ) },
     { id: 'licenca', titulo: 'Licença de uso',
-      corpo: <p>Concedemos a você uma licença pessoal, gratuita, não exclusiva, intransferível e revogável para instalar e usar o iptv10reais nos seus aparelhos, para uso pessoal e não comercial. Você não pode copiar, modificar, descompilar (exceto quando a lei permitir), revender ou redistribuir o aplicativo, nem remover avisos de propriedade.</p> },
+      corpo: <p>Concedemos a você uma licença pessoal, gratuita, não exclusiva, intransferível e revogável para instalar e usar o IPTV 10 Pila nos seus aparelhos, para uso pessoal e não comercial. Você não pode copiar, modificar, descompilar (exceto quando a lei permitir), revender ou redistribuir o aplicativo, nem remover avisos de propriedade.</p> },
     { id: 'conteudo-do-usuario', titulo: 'O conteúdo é de responsabilidade do usuário',
       corpo: (
         <>
-          <p>Você é <strong>integralmente responsável</strong> pelas listas, servidores, credenciais e conteúdos que adiciona e reproduz, e por ter o direito de acessá-los. Ao usar o iptv10reais, você declara que:</p>
+          <p>Você é <strong>integralmente responsável</strong> pelas listas, servidores, credenciais e conteúdos que adiciona e reproduz, e por ter o direito de acessá-los. Ao usar o IPTV 10 Pila, você declara que:</p>
           <ul>
             <li>só adiciona fontes às quais tem direito de acesso (por exemplo, assinaturas suas, conteúdo próprio, conteúdo de domínio público, licenciado ou liberado pelo titular dos direitos);</li>
-            <li>não usará o iptv10reais para acessar, reproduzir ou distribuir conteúdo obtido de forma ilegal ou em violação de direitos autorais ou de termos de serviço de terceiros;</li>
+            <li>não usará o IPTV 10 Pila para acessar, reproduzir ou distribuir conteúdo obtido de forma ilegal ou em violação de direitos autorais ou de termos de serviço de terceiros;</li>
             <li>respeitará as leis do seu país e os direitos de terceiros.</li>
           </ul>
         </>
@@ -282,12 +282,12 @@ export function Termos() {
     { id: 'proibicoes', titulo: 'Usos proibidos',
       corpo: (
         <>
-          <p>É proibido usar o iptv10reais para: violar direitos autorais ou de propriedade intelectual; distribuir, revender ou compartilhar listas ou acessos de forma ilícita; contornar proteções técnicas ou restrições de acesso de forma ilegal; praticar fraude, assédio ou qualquer atividade ilegal; prejudicar a segurança ou o funcionamento do aplicativo ou de redes de terceiros; ou expor crianças a conteúdo inadequado.</p>
+          <p>É proibido usar o IPTV 10 Pila para: violar direitos autorais ou de propriedade intelectual; distribuir, revender ou compartilhar listas ou acessos de forma ilícita; contornar proteções técnicas ou restrições de acesso de forma ilegal; praticar fraude, assédio ou qualquer atividade ilegal; prejudicar a segurança ou o funcionamento do aplicativo ou de redes de terceiros; ou expor crianças a conteúdo inadequado.</p>
           <p>Podemos limitar ou encerrar o suporte a quem violar estes Termos.</p>
         </>
       ) },
     { id: 'terceiros', titulo: 'Serviços e conteúdos de terceiros',
-      corpo: <p>O iptv10reais pode exibir informações de serviços de terceiros (como capas e sinopses do TMDB e placares esportivos), que pertencem aos seus donos e seguem os termos deles. Nomes de marcas e logotipos citados pertencem aos seus respectivos proprietários e são usados apenas para identificação. O iptv10reais não tem relação com eles. O iptv10reais usa o TMDB, mas não é endossado nem certificado por ele.</p> },
+      corpo: <p>O IPTV 10 Pila pode exibir informações de serviços de terceiros (como capas e sinopses do TMDB e placares esportivos), que pertencem aos seus donos e seguem os termos deles. Nomes de marcas e logotipos citados pertencem aos seus respectivos proprietários e são usados apenas para identificação. O IPTV 10 Pila não tem relação com eles. O IPTV 10 Pila usa o TMDB, mas não é endossado nem certificado por ele.</p> },
     { id: 'disponibilidade', titulo: 'Disponibilidade, atualizações e garantias',
       corpo: (
         <>
@@ -296,14 +296,14 @@ export function Termos() {
         </>
       ) },
     { id: 'limitacao', titulo: 'Limitação de responsabilidade',
-      corpo: <p>Na máxima extensão permitida pela lei, o iptv10reais e o seu responsável não respondem por danos indiretos, perda de dados, interrupções, ou por qualquer consequência do conteúdo que você acessa por meio de fontes de terceiros. Nada nestes Termos limita direitos que a lei do consumidor garante e que não podem ser afastados.</p> },
+      corpo: <p>Na máxima extensão permitida pela lei, o IPTV 10 Pila e o seu responsável não respondem por danos indiretos, perda de dados, interrupções, ou por qualquer consequência do conteúdo que você acessa por meio de fontes de terceiros. Nada nestes Termos limita direitos que a lei do consumidor garante e que não podem ser afastados.</p> },
     { id: 'propriedade', titulo: 'Propriedade intelectual',
-      corpo: <p>O nome “iptv10reais”, o logotipo, o design e o código do aplicativo pertencem ao seu responsável e são protegidos por lei. Estes Termos não transferem nenhum desses direitos a você, além da licença de uso acima.</p> },
+      corpo: <p>O nome “IPTV 10 Pila”, o logotipo, o design e o código do aplicativo pertencem ao seu responsável e são protegidos por lei. Estes Termos não transferem nenhum desses direitos a você, além da licença de uso acima.</p> },
     { id: 'violacao', titulo: 'Denúncia de violação de direitos autorais',
       corpo: (
         <>
-          <p>Respeitamos a propriedade intelectual. Se você é titular de direitos e acredita que o iptv10reais está sendo usado para violar os seus direitos, envie um aviso por <Contato /> com: (i) a sua identificação e contato; (ii) a descrição da obra protegida; (iii) onde a suposta violação aparece; e (iv) uma declaração de boa-fé de que o uso não é autorizado.</p>
-          <p>Importante: o iptv10reais não hospeda conteúdo, então não temos como remover um conteúdo de um servidor de terceiros, mas analisaremos cada pedido legítimo e tomaremos as medidas que estiverem ao nosso alcance. Veja também <Link to="/conteudo">Conteúdo e Direitos Autorais</Link>.</p>
+          <p>Respeitamos a propriedade intelectual. Se você é titular de direitos e acredita que o IPTV 10 Pila está sendo usado para violar os seus direitos, envie um aviso por <Contato /> com: (i) a sua identificação e contato; (ii) a descrição da obra protegida; (iii) onde a suposta violação aparece; e (iv) uma declaração de boa-fé de que o uso não é autorizado.</p>
+          <p>Importante: o IPTV 10 Pila não hospeda conteúdo, então não temos como remover um conteúdo de um servidor de terceiros, mas analisaremos cada pedido legítimo e tomaremos as medidas que estiverem ao nosso alcance. Veja também <Link to="/conteudo">Conteúdo e Direitos Autorais</Link>.</p>
         </>
       ) },
     { id: 'lei', titulo: 'Lei aplicável e foro',
@@ -314,12 +314,12 @@ export function Termos() {
   return (
     <PaginaLegal
       titulo="Termos de Uso"
-      resumo="As regras para usar o iptv10reais: um reprodutor de mídia onde você coloca a sua própria lista e responde pelo que assiste."
+      resumo="As regras para usar o IPTV 10 Pila: um reprodutor de mídia onde você coloca a sua própria lista e responde pelo que assiste."
       secoes={secoes}
       destaque={<Destaque titulo="Em resumo"><ul>
-        <li>O iptv10reais é um <b>player</b>. Ele <b>não traz conteúdo</b>, e você usa a <b>sua</b> lista.</li>
+        <li>O IPTV 10 Pila é um <b>player</b>. Ele <b>não traz conteúdo</b>, e você usa a <b>sua</b> lista.</li>
         <li>Use só conteúdo que você tem <b>direito de assistir</b>.</li>
-        <li>É proibido usar o iptv10reais para pirataria.</li>
+        <li>É proibido usar o IPTV 10 Pila para pirataria.</li>
       </ul></Destaque>}
     />
   );
@@ -332,34 +332,34 @@ export function Conteudo() {
     { id: 'posicao', titulo: 'Nossa posição',
       corpo: (
         <>
-          <p>O iptv10reais é um <strong>reprodutor</strong>, comparável a um reprodutor de mídia ou a um navegador: ele abre o que o usuário aponta. <strong>O iptv10reais não contém, não hospeda, não indexa, não vende e não distribui canais, filmes, séries, músicas ou qualquer conteúdo protegido.</strong></p>
+          <p>O IPTV 10 Pila é um <strong>reprodutor</strong>, comparável a um reprodutor de mídia ou a um navegador: ele abre o que o usuário aponta. <strong>O IPTV 10 Pila não contém, não hospeda, não indexa, não vende e não distribui canais, filmes, séries, músicas ou qualquer conteúdo protegido.</strong></p>
           <p>Nenhuma lista de canais ou de títulos vem com o aplicativo. A tela inicial é vazia até que o usuário adicione, por conta própria, uma fonte que tem direito de usar.</p>
         </>
       ) },
     { id: 'fontes', titulo: 'De onde vem o conteúdo',
       corpo: (
         <>
-          <p>O que aparece no iptv10reais vem de fontes que o usuário informa, por exemplo:</p>
+          <p>O que aparece no IPTV 10 Pila vem de fontes que o usuário informa, por exemplo:</p>
           <ul>
             <li>uma assinatura de IPTV ou de TV por internet que o usuário contratou legalmente;</li>
             <li>listas de canais abertos e gratuitos, e de conteúdo licenciado ou de domínio público;</li>
             <li>arquivos e servidores do próprio usuário (a sua videoteca, por exemplo);</li>
             <li>rádios e transmissões públicas.</li>
           </ul>
-          <p>A forma de usar, e a legalidade do que se acessa, é responsabilidade de quem usa. O iptv10reais não verifica, valida nem endossa as fontes.</p>
+          <p>A forma de usar, e a legalidade do que se acessa, é responsabilidade de quem usa. O IPTV 10 Pila não verifica, valida nem endossa as fontes.</p>
         </>
       ) },
     { id: 'direitos', titulo: 'Respeito aos direitos autorais',
-      corpo: <p>Acreditamos que criadores e emissoras devem ser remunerados pelo seu trabalho. Pedimos que você use o iptv10reais apenas com conteúdo que tem direito de assistir, e os nossos <Link to="/termos">Termos de Uso</Link> proíbem o uso para violar direitos autorais.</p> },
+      corpo: <p>Acreditamos que criadores e emissoras devem ser remunerados pelo seu trabalho. Pedimos que você use o IPTV 10 Pila apenas com conteúdo que tem direito de assistir, e os nossos <Link to="/termos">Termos de Uso</Link> proíbem o uso para violar direitos autorais.</p> },
     { id: 'marcas', titulo: 'Marcas e imagens de terceiros',
       corpo: <p>Capas, sinopses e imagens exibidas dentro do aplicativo são obtidas de serviços de terceiros (como o TMDB) ou da própria fonte do usuário e pertencem aos seus respectivos titulares. As demonstrações neste site usam apenas formas e cores genéricas, sem marcas ou obras de terceiros.</p> },
     { id: 'titulares', titulo: 'Você é titular de direitos?',
-      corpo: <p>Se acredita que o iptv10reais está sendo usado de forma que viole os seus direitos, siga o procedimento da seção “Denúncia de violação” dos <Link to="/termos">Termos de Uso</Link> e fale conosco por <Contato />. Leremos cada pedido com atenção.</p> },
+      corpo: <p>Se acredita que o IPTV 10 Pila está sendo usado de forma que viole os seus direitos, siga o procedimento da seção “Denúncia de violação” dos <Link to="/termos">Termos de Uso</Link> e fale conosco por <Contato />. Leremos cada pedido com atenção.</p> },
   ];
   return (
     <PaginaLegal
       titulo="Conteúdo e Direitos Autorais"
-      resumo="O iptv10reais é um reprodutor: não fornece conteúdo. Aqui explicamos de onde vem o que você assiste e como lidamos com direitos autorais."
+      resumo="O IPTV 10 Pila é um reprodutor: não fornece conteúdo. Aqui explicamos de onde vem o que você assiste e como lidamos com direitos autorais."
       secoes={secoes}
       destaque={<Destaque titulo="O ponto principal"><p>O aplicativo vem <b>vazio</b>. Você adiciona a <b>sua</b> lista e responde por ela. Nós não hospedamos nada.</p></Destaque>}
     />
@@ -371,13 +371,13 @@ export function Conteudo() {
 export function Exclusao() {
   const secoes: SecaoDef[] = [
     { id: 'resumo', titulo: 'Onde estão os seus dados',
-      corpo: <p>Todos os dados do iptv10reais (listas, favoritos, progresso, preferências e código parental) ficam <strong>no seu aparelho</strong>. Nós não mantemos uma conta nem uma cópia no nosso lado. Por isso, <strong>excluir os dados é uma ação sua, no aparelho</strong>, e é definitiva.</p> },
+      corpo: <p>Todos os dados do IPTV 10 Pila (listas, favoritos, progresso, preferências e código parental) ficam <strong>no seu aparelho</strong>. Nós não mantemos uma conta nem uma cópia no nosso lado. Por isso, <strong>excluir os dados é uma ação sua, no aparelho</strong>, e é definitiva.</p> },
     { id: 'no-app', titulo: 'Dentro do aplicativo',
       corpo: (
         <ul>
           <li><strong>Listas</strong>: Ajustes › Minhas listas › escolha a lista › Remover. Isso apaga o link, as credenciais e os canais dela;</li>
           <li><strong>Favoritos e progresso</strong>: remova favoritos pela própria tela; o progresso de cada título é apagado ao terminar de assistir ou ao limpar os dados do aplicativo;</li>
-          <li><strong>Endereços do iptv10reais</strong>: Ajustes › Listas › deixe o campo em branco e salve.</li>
+          <li><strong>Endereços do IPTV 10 Pila</strong>: Ajustes › Listas › deixe o campo em branco e salve.</li>
         </ul>
       ) },
     { id: 'tudo', titulo: 'Apagar tudo de uma vez',
@@ -385,11 +385,11 @@ export function Exclusao() {
         <table className="legal-tabela">
           <thead><tr><th>Plataforma</th><th>Como</th></tr></thead>
           <tbody>
-            <tr><td>Android e Android TV</td><td>Configurações › Apps › iptv10reais › Armazenamento › Limpar dados (ou desinstalar).</td></tr>
+            <tr><td>Android e Android TV</td><td>Configurações › Apps › IPTV 10 Pila › Armazenamento › Limpar dados (ou desinstalar).</td></tr>
             <tr><td>Samsung e LG</td><td>Remova o aplicativo da TV e instale de novo (isso apaga os dados locais).</td></tr>
-            <tr><td>Roku</td><td>Remova o canal iptv10reais da TV.</td></tr>
-            <tr><td>Mac</td><td>Arraste o iptv10reais para o Lixo e apague a pasta <code>~/Library/Application Support/iptv10reais</code>.</td></tr>
-            <tr><td>Windows</td><td>Apague a pasta do aplicativo e a pasta <code>%APPDATA%\iptv10reais</code>.</td></tr>
+            <tr><td>Roku</td><td>Remova o canal IPTV 10 Pila da TV.</td></tr>
+            <tr><td>Mac</td><td>Arraste o IPTV 10 Pila para o Lixo e apague a pasta <code>~/Library/Application Support/iptv10reais</code>.</td></tr>
+            <tr><td>Windows</td><td>Apague a pasta do aplicativo e a pasta <code>%APPDATA%\IPTV 10 Pila</code>.</td></tr>
             <tr><td>iPhone e iPad (em breve)</td><td>Remova o app (isso apaga os dados locais).</td></tr>
             <tr><td>Site</td><td>Configurações do navegador › Privacidade › Limpar dados do site.</td></tr>
           </tbody>
@@ -403,7 +403,7 @@ export function Exclusao() {
   return (
     <PaginaLegal
       titulo="Exclusão de dados"
-      resumo="Como apagar os dados do iptv10reais. Eles ficam no seu aparelho, então a exclusão é feita por você, em poucos passos."
+      resumo="Como apagar os dados do IPTV 10 Pila. Eles ficam no seu aparelho, então a exclusão é feita por você, em poucos passos."
       secoes={secoes}
     />
   );
@@ -412,14 +412,14 @@ export function Exclusao() {
 /* ───────────────────────────── suporte ───────────────────────────── */
 
 const FAQ_SUPORTE: [string, ReactNode][] = [
-  ['O app abriu vazio. O que eu faço?', <>É assim mesmo: o iptv10reais não traz conteúdo. Toque em “Adicionar lista” e cole o link da sua lista M3U (só isso já basta). Se o seu provedor entregou servidor, usuário e senha, preencha também.</>],
-  ['Qual a diferença entre M3U e “usuário e senha”?', <>M3U é um link (ou arquivo) com a relação dos canais. Alguns provedores entregam, em vez disso, servidor + usuário + senha (formato Xtream). O iptv10reais aceita os dois. Usuário e senha são opcionais: use só se a sua lista pedir.</>],
-  ['Digitar o link na TV é difícil. Tem jeito mais fácil?', <>Tem: o <b>iptv10reais Connect</b>. Abra o iptv10reais no celular, na mesma rede Wi-Fi da TV, e use o celular para digitar o link, que aparece na TV.</>],
-  ['Um canal não abre ou fica travando.', <>Confira se a sua lista e o seu provedor estão funcionando. O iptv10reais troca para a fonte reserva do canal sozinho quando a lista traz mais de uma. Se o problema for só num canal, ele provavelmente está fora do ar no provedor.</>],
-  ['“Usuário ou senha incorretos”.', <>Confira o servidor, o usuário e a senha exatamente como o provedor enviou (letras maiúsculas e minúsculas importam). Se a conta venceu, o iptv10reais avisa “Essa conta venceu”.</>],
+  ['O app abriu vazio. O que eu faço?', <>É assim mesmo: o IPTV 10 Pila não traz conteúdo. Toque em “Adicionar lista” e cole o link da sua lista M3U (só isso já basta). Se o seu provedor entregou servidor, usuário e senha, preencha também.</>],
+  ['Qual a diferença entre M3U e “usuário e senha”?', <>M3U é um link (ou arquivo) com a relação dos canais. Alguns provedores entregam, em vez disso, servidor + usuário + senha (formato Xtream). O IPTV 10 Pila aceita os dois. Usuário e senha são opcionais: use só se a sua lista pedir.</>],
+  ['Digitar o link na TV é difícil. Tem jeito mais fácil?', <>Tem: o <b>IPTV 10 Pila Connect</b>. Abra o IPTV 10 Pila no celular, na mesma rede Wi-Fi da TV, e use o celular para digitar o link, que aparece na TV.</>],
+  ['Um canal não abre ou fica travando.', <>Confira se a sua lista e o seu provedor estão funcionando. O IPTV 10 Pila troca para a fonte reserva do canal sozinho quando a lista traz mais de uma. Se o problema for só num canal, ele provavelmente está fora do ar no provedor.</>],
+  ['“Usuário ou senha incorretos”.', <>Confira o servidor, o usuário e a senha exatamente como o provedor enviou (letras maiúsculas e minúsculas importam). Se a conta venceu, o IPTV 10 Pila avisa “Essa conta venceu”.</>],
   ['Onde ficam as minhas listas?', <>Só no seu aparelho. Veja <Link to="/privacidade">Política de Privacidade</Link>.</>],
-  ['Como atualizo o aplicativo?', <>O iptv10reais avisa quando há versão nova. Nos aparelhos instalados fora das lojas, o aviso leva ao download; nas lojas, a atualização vem pela própria loja.</>],
-  ['O iptv10reais vende ou dá acesso a canais?', <>Não. O iptv10reais é só o reprodutor. Veja <Link to="/conteudo">Conteúdo e Direitos Autorais</Link>.</>],
+  ['Como atualizo o aplicativo?', <>O IPTV 10 Pila avisa quando há versão nova. Nos aparelhos instalados fora das lojas, o aviso leva ao download; nas lojas, a atualização vem pela própria loja.</>],
+  ['O IPTV 10 Pila vende ou dá acesso a canais?', <>Não. O IPTV 10 Pila é só o reprodutor. Veja <Link to="/conteudo">Conteúdo e Direitos Autorais</Link>.</>],
   ['Tem app para iPhone?', <>Está a caminho da App Store. Enquanto isso, abra o site no Safari e toque em Compartilhar › Adicionar à Tela de Início.</>],
 ];
 
@@ -429,7 +429,7 @@ export function Suporte() {
       corpo: (
         <>
           <p>{SITE.email
-            ? <>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Informe o aparelho (TV, celular, computador), a versão do iptv10reais e, se puder, o que aconteceu. <strong>Não envie senhas nem o link da sua lista.</strong></>
+            ? <>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Informe o aparelho (TV, celular, computador), a versão do IPTV 10 Pila e, se puder, o que aconteceu. <strong>Não envie senhas nem o link da sua lista.</strong></>
             : <>O canal oficial de contato será publicado aqui. Enquanto isso, use as respostas abaixo, que resolvem a maior parte dos casos. <strong>Nunca compartilhe senhas nem o link da sua lista com ninguém.</strong></>}
           </p>
         </>

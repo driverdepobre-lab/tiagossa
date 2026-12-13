@@ -78,7 +78,7 @@ export function HomeSelector({ onSelect }: HomeSelectorProps) {
             </svg>
           </div>
           <div className="brand-text">
-            <h1>iptv10reais<span>TV</span></h1>
+            <h1>IPTV 10 Pila</h1>
             <p>Entretenimento sem limites</p>
           </div>
         </div>
@@ -211,7 +211,7 @@ export function HomeSelector({ onSelect }: HomeSelectorProps) {
 
       {/* Footer */}
       <footer className="home-footer">
-        <p>© {new Date().getFullYear()} iptv10reais</p>
+        <p>© {new Date().getFullYear()} IPTV 10 Pila</p>
       </footer>
     </div>
   );
