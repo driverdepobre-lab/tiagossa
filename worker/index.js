@@ -31,7 +31,7 @@ function pagina(titulo, corpo, status = 200) {
 <style>body{margin:0;background:#0d0f14;color:#eee;font:16px system-ui;padding:24px}main{max-width:720px;margin:8vh auto}input,button{font:inherit;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #333;background:#171a22;color:#eee;box-sizing:border-box}button{background:#e50914;border:0;cursor:pointer}.login{max-width:320px;margin:auto}.login input,.login button{width:100%}.u{border-top:1px solid #333;padding:12px 0}form{display:inline}.login form{display:block}.erro{color:#ff8080}</style>
 <main>${corpo}</main></html>`, { status, headers: { 'content-type': 'text/html;charset=utf-8', 'cache-control': 'no-store' } });
 }
-const telaLogin = (acao, comUsuario, erro = '', status = 200) => pagina('Entrar', `<div class="login"><h1>${comUsuario ? 'Entrar' : 'Administrador'}</h1><p class="erro">${erro}</p>
+const telaLogin = (acao, comUsuario, erro = '', status = 200) => pagina(comUsuario ? 'Entrar · IPTV 10 Pila' : 'Administrador · IPTV 10 Pila', `<div class="login"><h1>IPTV 10 Pila</h1><p>${comUsuario ? 'Entre com seu usuário e senha' : 'Painel do administrador'}</p><p class="erro">${erro}</p>
 <form method="post" action="${acao}">${comUsuario ? '<input name="login" placeholder="Usuário" required autocomplete="username">' : ''}<input name="senha" type="password" placeholder="Senha" required autocomplete="current-password"><button>Entrar</button></form></div>`, status);
 
 const ir = (para, cookie) => new Response(null, { status: 303, headers: { location: para, ...(cookie ? { 'set-cookie': cookie } : {}) } });
@@ -82,7 +82,7 @@ async function painel(db, aviso = '') {
 <form method="post" action="/admin/bloquear">${id}<button>${u.ativo ? 'Bloquear' : 'Liberar'}</button></form>
 <form method="post" action="/admin/excluir">${id}<label><input type="checkbox" required> confirmar</label> <button>Excluir</button></form></div>`;
   }).join('');
-  return pagina('Painel', `<h1>Acessos (${results.length})</h1><p class="erro">${aviso}</p>
+  return pagina('Painel · IPTV 10 Pila', `<h1>Acessos (${results.length})</h1><p class="erro">${aviso}</p>
 <form method="post" action="/admin/criar"><input name="login" placeholder="Usuário" required><input name="senha" type="password" placeholder="Senha (mín. 6)" minlength="6" required autocomplete="new-password"><label> Válido até <input type="date" name="validade"></label> <button>Criar acesso</button></form>
 <p>Sem data, o acesso não vence.</p>${linhas}<p><a href="/admin/sair" style="color:#aaa">Sair do painel</a></p>`);
 }
@@ -119,7 +119,7 @@ export default {
     if (rota === '/sair') return ir('/login', cookie('sessao', '', 0));
 
     if (rota === '/admin' || rota.startsWith('/admin/')) {
-      if (!env.ADMIN_SENHA) return pagina('Painel', '<p>Falta criar o segredo ADMIN_SENHA no Cloudflare.</p>', 500);
+      if (!env.ADMIN_SENHA) return pagina('Painel · IPTV 10 Pila', '<p>Falta criar o segredo ADMIN_SENHA no Cloudflare.</p>', 500);
       if (rota === '/admin/entrar' && post) {
         if (await bloqueadoPorTentativas(db, ip)) return telaLogin('/admin/entrar', false, muitas, 429);
         if ((await sha(campo('senha'))) !== (await sha(env.ADMIN_SENHA.trim()))) { await errou(db, ip); return telaLogin('/admin/entrar', false, 'Senha incorreta.', 401); }
